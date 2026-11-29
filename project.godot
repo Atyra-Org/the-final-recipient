@@ -19,7 +19,6 @@ config/icon="res://icon.svg"
 
 EventBus="*uid://bsnifwa3krwh7"
 GameManager="*uid://dfocfds28s0mi"
-DiscordRPCLoader="*uid://bbp240hgcnohf"
 GameFlow="*res://scripts/core/game_flow.gd"
 AudioManager="*res://scenes/core/audio_manager.tscn"
 CombatFeelManager="*res://scenes/core/combat_feel_manager.tscn"
