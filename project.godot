@@ -21,6 +21,7 @@ EventBus="*uid://bsnifwa3krwh7"
 GameManager="*uid://dfocfds28s0mi"
 GameFlow="*res://scripts/core/game_flow.gd"
 AudioManager="*res://scenes/core/audio_manager.tscn"
+CombatFeelManager="*res://scenes/core/combat_feel_manager.tscn"
 
 [display]
 
