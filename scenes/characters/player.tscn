@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://c3hr3ra747o07" path="res://scenes/ui/draw_gesture.tscn" id="2_dyp2m"]
 [ext_resource type="PackedScene" uid="uid://b43ty744bxaec" path="res://scenes/ui/interact_component.tscn" id="3_76oj4"]
 [ext_resource type="PackedScene" uid="uid://cf11yw6a3mvn4" path="res://scenes/ui/magic_book.tscn" id="5_atpat"]
+[ext_resource type="AudioStream" uid="uid://n68jqm384go7" path="res://assets/audio/sfx/dash/15_human_dash_1.wav" id="6_kqtwu"]
+[ext_resource type="AudioStream" uid="uid://db7t10edq3ea1" path="res://assets/audio/sfx/walk/16_human_walk_stone_1.wav" id="7_6eyoc"]
+[ext_resource type="AudioStream" uid="uid://cxgncqym6juv0" path="res://assets/audio/sfx/attack/17_orc_atk_sword_2.wav" id="7_qgnko"]
+[ext_resource type="AudioStream" uid="uid://bnmrg5xlr1e84" path="res://assets/audio/sfx/BuffAttack/10_human_special_atk_1.wav" id="9_7vyk4"]
+[ext_resource type="AudioStream" uid="uid://clq6q0ev6k6fw" path="res://assets/audio/sfx/heal/08_human_charge_1.wav" id="10_7vyk4"]
 
 [sub_resource type="Animation" id="Animation_yewv4"]
 length = 0.001
@@ -776,7 +781,6 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_eojnx"]
 resource_name = "walk_left"
-length = 1.1666666
 loop_mode = 1
 step = 0.083333336
 tracks/0/type = "value"
@@ -786,7 +790,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"times": PackedFloat32Array(0, 0.083333336, 0.33333334, 0.5, 0.5833333, 0.8333333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [64, 65, 66, 67, 68, 69]
@@ -806,7 +810,6 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_6eyoc"]
 resource_name = "walk_right"
-length = 1.1666666
 loop_mode = 1
 step = 0.083333336
 tracks/0/type = "value"
@@ -816,7 +819,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"times": PackedFloat32Array(0, 0.083333336, 0.33333334, 0.5, 0.5833333, 0.8333333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [64, 65, 66, 67, 68, 69]
@@ -1093,13 +1096,11 @@ input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=170950682]
-visible = false
 position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_6x8li")
 debug_color = Color(0.6204538, 0.3545412, 1, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=981886510]
-visible = false
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_6x8li")
 
@@ -1116,6 +1117,26 @@ layer = 6
 
 [node name="MagicBook" parent="." unique_id=2052501240 instance=ExtResource("5_atpat")]
 layer = 5
+
+[node name="DashSFX" type="AudioStreamPlayer2D" parent="." unique_id=633691521]
+stream = ExtResource("6_kqtwu")
+volume_db = -8.0
+
+[node name="AttackSFX" type="AudioStreamPlayer2D" parent="." unique_id=203361676]
+stream = ExtResource("7_qgnko")
+volume_db = -8.0
+
+[node name="FootstepSFX" type="AudioStreamPlayer2D" parent="." unique_id=1152976976]
+stream = ExtResource("7_6eyoc")
+volume_db = -8.0
+
+[node name="BuffAttackSFX" type="AudioStreamPlayer2D" parent="." unique_id=566793649]
+stream = ExtResource("9_7vyk4")
+volume_db = -8.0
+
+[node name="HealSFX" type="AudioStreamPlayer2D" parent="." unique_id=1365000887]
+stream = ExtResource("10_7vyk4")
+volume_db = -4.0
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
