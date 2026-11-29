@@ -14,6 +14,9 @@ const ATTACK_COOLDOWN: float = 0.8
 const ATTACK_BUFF_DURATION: float = 10.0
 const ATTACK_BUFF_DAMAGE: int = 15
 const BIND_DURATION: float = 10.0
+const FOOTSTEP_INTERVAL: float = 0.5
+const CAMERA_SHAKE_INTENSITY: float = 1.9
+const CAMERA_SHAKE_DURATION: float = 0.1
 
 var input_vector := Vector2.ZERO
 var facing_direction := Vector2.DOWN
@@ -40,12 +43,20 @@ var is_attack_buff_active: bool = false
 var is_buff_attacking: bool = false
 var attack_buff_timer: float = 0.0
 var is_selecting_bind_target: bool = false
+var footstep_timer: float = 0.0
+var camera_tween: Tween
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hitbox: Area2D = $Hitbox
 @onready var hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var magic_book: MagicBook = $MagicBook
+@onready var dash_sfx: AudioStreamPlayer2D = $DashSFX
+@onready var attack_sfx: AudioStreamPlayer2D = $AttackSFX
+@onready var footstep_sfx: AudioStreamPlayer2D = $FootstepSFX
+@onready var buff_attack_sfx: AudioStreamPlayer2D = $BuffAttackSFX
+@onready var heal_sfx: AudioStreamPlayer2D = $HealSFX
+@onready var camera: Camera2D = $Camera2D
 var state_machine: AnimationNodeStateMachinePlayback
 var move_state_machine: AnimationNodeStateMachinePlayback
 signal health_changed(current_health, max_health)
@@ -148,6 +159,7 @@ func _physics_process(delta: float) -> void:
 	velocity = input_vector * WALK_SPEED
 
 	move_and_slide()
+	_update_footstep_sfx(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_dead:
@@ -251,6 +263,7 @@ func _start_dash() -> void:
 		dash_direction = Vector2(facing_direction.x, -facing_direction.y).normalized()
 	
 	_play_dash_animation()
+	dash_sfx.play()
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
@@ -266,8 +279,10 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		hit_targets.append(enemy)
 		enemy.take_damage(attack_damage)
 		
-		print("Player memberikan damage", attack_damage)
-
+		if is_attack_buff_active:
+			buff_attack_sfx.play()
+		else:
+			attack_sfx.play()
 
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 	if anim_name.begins_with("attack_"):
@@ -301,6 +316,8 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 
 	health -= amount
 	health = clamp(health, 0, max_health)
+	
+	camera_shake()
 
 	health_changed.emit(health, max_health)
 
@@ -424,6 +441,8 @@ func _cast_heal_or_shield() -> void:
 	health = clampi(health + 20, 0, max_health)
 	health_changed.emit(health, max_health)
 	
+	heal_sfx.play()
+	
 func _cast_piercing_burst() -> void:
 	if not is_dashing:
 		is_dashing = true
@@ -508,3 +527,30 @@ func _select_bind_target() -> void:
 		EventBus.enemy_bind_requested.emit(enemy, BIND_DURATION)
 		is_selecting_bind_target = false
 		return
+func _update_footstep_sfx(delta: float) -> void:
+	if input_vector == Vector2.ZERO or is_dashing or is_hurt or is_attacking:
+		footstep_timer = 0.0
+		return
+	
+	footstep_timer += delta
+	
+	if footstep_timer >= FOOTSTEP_INTERVAL:
+		footstep_timer = 0.0
+		footstep_sfx.play()
+
+func camera_shake() -> void:
+	if camera_tween and camera_tween.is_running():
+		camera_tween.kill()
+
+	camera.offset = Vector2.ZERO
+
+	camera_tween = create_tween()
+
+	var shake_count: int = 8
+
+	for i in range(shake_count):
+		var random_offset := Vector2(randf_range(-CAMERA_SHAKE_INTENSITY, CAMERA_SHAKE_INTENSITY),randf_range(-CAMERA_SHAKE_INTENSITY, CAMERA_SHAKE_INTENSITY))
+
+		camera_tween.tween_property(camera, "offset", random_offset, CAMERA_SHAKE_DURATION / shake_count)
+
+	camera_tween.tween_property( camera, "offset", Vector2.ZERO, 0.05)
