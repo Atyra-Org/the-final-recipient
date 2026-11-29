@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://eveybvf6rrqk"]
+
+[ext_resource type="Script" uid="uid://n7y28lmiv7h4" path="res://scripts/ui/tutorial.gd" id="1_t1507"]
+
+[node name="Tutorial" type="Control" unique_id=1496213663]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t1507")
+
+[node name="Background" type="ColorRect" parent="." unique_id=13702349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1118596557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TutorialPanel" type="PanelContainer" parent="Background/CenterContainer" unique_id=1486839014]
+custom_minimum_size = Vector2(630, 340)
+layout_mode = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel" unique_id=1164963177]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout" unique_id=1163254732]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Header" unique_id=1121577]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "HOW TO PLAY"
+
+[node name="PageIndicator" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Header" unique_id=1688377651]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "1/4	"
+horizontal_alignment = 2
+
+[node name="Description" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout" unique_id=2039039530]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "1.Movement - Learn how to move your character and dodge enemy attacks.
+2. Basic Attack - Use your basic attack to deal damage to nearby enemies.
+3. Magic Book - Open your magic book to access and activate your magical abilities.
+4. Magical Skills - Master your magical abilities to survive and defeat your enemies."
+autowrap_mode = 3
+
+[node name="Content" type="Control" parent="Background/CenterContainer/TutorialPanel/MainLayout" unique_id=1481391035]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NormalContent" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content" unique_id=1005660190]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="MovementControls" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent" unique_id=1243417278]
+layout_mode = 2
+
+[node name="MovementTitle" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/MovementControls" unique_id=955595235]
+layout_mode = 2
+text = "Movement Controls"
+
+[node name="WASDlabel" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/MovementControls" unique_id=784189665]
+layout_mode = 2
+text = "W A S D - Move"
+
+[node name="SpaceLabel" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/MovementControls" unique_id=94965216]
+layout_mode = 2
+text = "SPACE - Dash"
+
+[node name="AttackControls" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent" unique_id=1451937168]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="AttackTitle" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/AttackControls" unique_id=1243247408]
+layout_mode = 2
+text = "Basic Attack"
+
+[node name="MouseLabel" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/AttackControls" unique_id=1364120833]
+layout_mode = 2
+text = "Right Mouse Button - Attack"
+
+[node name="BookControls" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent" unique_id=1438748571]
+layout_mode = 2
+
+[node name="BookTitle" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/BookControls" unique_id=1962680373]
+layout_mode = 2
+text = "Magic Book"
+
+[node name="Qlabel" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/NormalContent/BookControls" unique_id=1613993977]
+layout_mode = 2
+text = "Q - Open Magic Book"
+
+[node name="SkillContent" type="HBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content" unique_id=1345842567]
+layout_mode = 0
+offset_right = 683.0
+offset_bottom = 100.0
+
+[node name="HealPanel" type="PanelContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent" unique_id=2073060796]
+layout_mode = 2
+
+[node name="HealLayout" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/HealPanel" unique_id=375539241]
+layout_mode = 2
+
+[node name="HealSymbol" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/HealPanel/HealLayout" unique_id=2064926600]
+layout_mode = 2
+text = "O"
+
+[node name="HealTitle" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/HealPanel/HealLayout" unique_id=501163122]
+layout_mode = 2
+text = "Heal"
+
+[node name="HealDescription" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/HealPanel/HealLayout" unique_id=969510478]
+layout_mode = 2
+text = "Circle - Restore your health"
+
+[node name="BindPanel" type="PanelContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent" unique_id=786900006]
+layout_mode = 2
+
+[node name="BindLayout" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BindPanel" unique_id=761064774]
+layout_mode = 2
+
+[node name="BindSymbol" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BindPanel/BindLayout" unique_id=1142260883]
+layout_mode = 2
+text = "	★"
+
+[node name="BindTitle" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BindPanel/BindLayout" unique_id=201837179]
+layout_mode = 2
+text = "Bind"
+
+[node name="BindDescription" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BindPanel/BindLayout" unique_id=1380237166]
+layout_mode = 2
+text = "Star - bind enemies"
+
+[node name="BuffPanel" type="PanelContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent" unique_id=1289938479]
+layout_mode = 2
+
+[node name="BuffLayout" type="VBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BuffPanel" unique_id=1310723309]
+layout_mode = 2
+
+[node name="BuffSymbol" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BuffPanel/BuffLayout" unique_id=1586418154]
+layout_mode = 2
+text = "	━"
+
+[node name="BuffTitle" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BuffPanel/BuffLayout" unique_id=1469846583]
+layout_mode = 2
+text = "Attack Buff"
+
+[node name="BuffDescription" type="Label" parent="Background/CenterContainer/TutorialPanel/MainLayout/Content/SkillContent/BuffPanel/BuffLayout" unique_id=1582829191]
+layout_mode = 2
+text = "Horizontal Line - Buff your attack"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Background/CenterContainer/TutorialPanel/MainLayout" unique_id=1789798167]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="SkipButton" type="Button" parent="Background/CenterContainer/TutorialPanel/MainLayout/Footer" unique_id=826622936]
+layout_mode = 2
+text = "SKIP"
+
+[node name="NextButton" type="Button" parent="Background/CenterContainer/TutorialPanel/MainLayout/Footer" unique_id=420065792]
+layout_mode = 2
+text = "NEXT"
+
+[node name="BackButton" type="Button" parent="Background/CenterContainer/TutorialPanel/MainLayout/Footer" unique_id=1871652909]
+layout_mode = 2
+text = "BACK"
