@@ -43,7 +43,9 @@ func _run() -> void:
 	await create_timer(0.15, true, false, true).timeout
 	_check("deleted enemy flash is safe", true)
 	_check("deleted enemy stop restores scale", is_equal_approx(Engine.time_scale, 1.0))
-	bus.emit_signal(&"enemy_died", enemy, "test", Vector2.ZERO)
+	var dead_enemy: Node2D = Node2D.new()
+	root.add_child(dead_enemy)
+	bus.emit_signal(&"enemy_died", dead_enemy, "test", Vector2.ZERO)
 	_check("kill stop activates", is_equal_approx(Engine.time_scale, float(manager.get("hit_stop_time_scale"))))
 	await create_timer(0.08, true, false, true).timeout
 	_check("kill stop restores scale", is_equal_approx(Engine.time_scale, 1.0))
