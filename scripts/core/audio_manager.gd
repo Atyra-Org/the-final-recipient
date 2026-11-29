@@ -168,7 +168,7 @@ func _apply_bgm_volume() -> void:
 	var is_menu: bool = scene != null and scene.name.to_lower().contains("menu")
 	bgm_player.volume_db = main_menu_bgm_volume_db if is_menu else in_game_bgm_volume_db
 
-func _on_scene_changed(_scene: Node) -> void:
+func _on_scene_changed() -> void:
 	_attach_ui_buttons_recursive(get_tree().root)
 	_update_bgm()
 

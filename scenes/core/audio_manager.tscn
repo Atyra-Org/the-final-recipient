@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://de3ujj1h703k"]
 
-[ext_resource type="Script" path="res://scripts/core/audio_manager.gd" id="1_audio_manager"]
+[ext_resource type="Script" uid="uid://c06ob7u68q8qt" path="res://scripts/core/audio_manager.gd" id="1_audio_manager"]
 
-[node name="AudioManager" type="Node"]
+[node name="AudioManager" type="Node" unique_id=2064941574]
 script = ExtResource("1_audio_manager")
+in_game_bgm_volume_db = -30.0
+ui_sfx_volume_db = -6.0
