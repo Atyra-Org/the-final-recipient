@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://7osodyngpcw6"]
+[gd_scene format=3 uid="uid://b0tmn0df0yovn"]
 
 [ext_resource type="Theme" uid="uid://byj4smdmp37yq" path="res://resources/themes/main_menu_theme.tres" id="1_sl1te"]
 [ext_resource type="Script" uid="uid://c86pr1fwdr2pm" path="res://scripts/ui/main_menu.gd" id="2_fe2o3"]
@@ -13,6 +13,7 @@ grow_vertical = 2
 theme = ExtResource("1_sl1te")
 script = ExtResource("2_fe2o3")
 first_level_scene = "uid://wprqvuc2e122"
+tutorial_scene = "uid://eveybvf6rrqk"
 fade_out_scene_duration = 2.0
 
 [node name="BackgroundPlaceholder" type="ColorRect" parent="." unique_id=1220063150]

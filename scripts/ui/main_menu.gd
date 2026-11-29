@@ -2,6 +2,7 @@ class_name MainMenu
 extends Control
 
 @export_file("*.tscn") var first_level_scene: String = ""
+@export_file("*.tscn") var tutorial_scene: String = ""
 @export var default_save_slot: int = 1
 @export var intro_hold_duration: float = 3.0
 @export var fade_out_menu_duration: float = 0.35
@@ -75,7 +76,7 @@ func _has_existing_save(slot: int) -> bool:
 func _on_new_game_pressed() -> void:
 	if _is_transitioning:
 		return
-	_start_scene_transition(first_level_scene, false)
+	_start_scene_transition(tutorial_scene, false)
 
 func _on_continue_pressed() -> void:
 	if _is_transitioning:

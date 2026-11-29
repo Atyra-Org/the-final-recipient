@@ -57,6 +57,7 @@ var camera_tween: Tween
 @onready var buff_attack_sfx: AudioStreamPlayer2D = $BuffAttackSFX
 @onready var heal_sfx: AudioStreamPlayer2D = $HealSFX
 @onready var camera: Camera2D = $Camera2D
+@onready var hurt_sfx: AudioStreamPlayer2D = $HurtSFX
 var state_machine: AnimationNodeStateMachinePlayback
 var move_state_machine: AnimationNodeStateMachinePlayback
 signal health_changed(current_health, max_health)
@@ -318,6 +319,7 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 	health = clamp(health, 0, max_health)
 	
 	camera_shake()
+	hurt_sfx.play()
 
 	health_changed.emit(health, max_health)
 
