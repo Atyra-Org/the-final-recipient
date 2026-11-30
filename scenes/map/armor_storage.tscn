@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://1yf3jsa41603"]
+
+[ext_resource type="PackedScene" uid="uid://d0f8yeves8teg" path="res://resources/tiled_maps/armor&weap.tmx" id="1_7cirv"]
+
+[node name="armor&weap" unique_id=2052888062 instance=ExtResource("1_7cirv")]

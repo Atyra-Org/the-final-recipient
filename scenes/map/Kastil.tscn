@@ -1,44 +1,47 @@
 [gd_scene format=3 uid="uid://wprqvuc2e122"]
 
-[ext_resource type="PackedScene" uid="uid://cumpr011iravx" path="res://resources/tiled_maps/benteng_map1.tmx" id="1_jg38o"]
+[ext_resource type="PackedScene" uid="uid://duxp05rmwg2gf" path="res://resources/tiled_maps/Benteng1.tmx" id="1_jg38o"]
 [ext_resource type="PackedScene" uid="uid://msnusmqk7bcc" path="res://scenes/characters/enemy_dummy.tscn" id="2_r2m2n"]
 [ext_resource type="PackedScene" uid="uid://br81nheuoyihg" path="res://scenes/characters/player.tscn" id="2_vvvxe"]
-[ext_resource type="Texture2D" uid="uid://h452h6vefyj1" path="res://assets/sprites/icon/light_point.webp" id="3_6koem"]
-[ext_resource type="PackedScene" uid="uid://dtq4e1tt5dv6l" path="res://scenes/ui/health_bar.tscn" id="5_4tbep"]
-[ext_resource type="Script" uid="uid://bnopcllia40g1" path="res://scripts/ui/hud.gd" id="5_dmqey"]
-[ext_resource type="PackedScene" uid="uid://brcdnsoss06wd" path="res://scenes/ui/mana_bar.tscn" id="7_n6owe"]
+[ext_resource type="Resource" uid="uid://bb4sybo742tfx" path="res://resources/enemies/greedy_gremlin_2.tres" id="3_6koem"]
+[ext_resource type="PackedScene" uid="uid://kh7yqj25g1pp" path="res://scenes/characters/fractured_seal_boss.tscn" id="4_r2m2n"]
+[ext_resource type="PackedScene" uid="uid://bru0uhiej6rld" path="res://scenes/ui/health_bar.tscn" id="5_4tbep"]
+[ext_resource type="PackedScene" uid="uid://cnuifbxq47iy5" path="res://scenes/ui/mana_bar.tscn" id="7_n6owe"]
 
-[node name="benteng_map1" unique_id=893852014 instance=ExtResource("1_jg38o")]
+[node name="Benteng1" unique_id=1269775065 instance=ExtResource("1_jg38o")]
 
-[node name="EnemyDummy" parent="." index="1" unique_id=2133058415 instance=ExtResource("2_r2m2n")]
-position = Vector2(103, -150)
-debug_bind_hotkey_enabled = true
-
-[node name="Player" parent="." index="2" unique_id=1067953716 instance=ExtResource("2_vvvxe")]
-y_sort_enabled = true
-position = Vector2(19, 152)
-
-[node name="PointLight2D" type="PointLight2D" parent="Player" index="7" unique_id=7543692]
-texture = ExtResource("3_6koem")
-texture_scale = 1.5
-
-[node name="object" parent="." index="3" unique_id=92797725]
+[node name="y-sorting" parent="." index="1" unique_id=1477291816]
 y_sort_enabled = true
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." index="4" unique_id=179489194]
-color = Color(0, 0, 0, 1)
+[node name="Player" parent="y-sorting" index="0" unique_id=1067953716 instance=ExtResource("2_vvvxe")]
+y_sort_enabled = true
+position = Vector2(110, -52)
 
-[node name="HUD" type="CanvasLayer" parent="." index="5" unique_id=1772487725]
-script = ExtResource("5_dmqey")
+[node name="EnemyDummy2" parent="y-sorting" index="1" unique_id=2133058415 instance=ExtResource("2_r2m2n")]
+position = Vector2(54, -757)
+data = ExtResource("3_6koem")
 
-[node name="HealthBar" parent="HUD" index="0" unique_id=1374439408 instance=ExtResource("5_4tbep")]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 102.0
-offset_bottom = 30.0
+[node name="EnemyDummy" parent="y-sorting" index="2" unique_id=906897126 instance=ExtResource("2_r2m2n")]
+y_sort_enabled = true
+position = Vector2(208, -440)
 
-[node name="ManaBar" parent="HUD" index="1" unique_id=1970201743 instance=ExtResource("7_n6owe")]
-offset_left = 20.0
-offset_top = 37.0
-offset_right = 128.0
-offset_bottom = 49.0
+[node name="FracturedSealBoss" parent="y-sorting" index="3" unique_id=1645008713 instance=ExtResource("4_r2m2n")]
+y_sort_enabled = true
+position = Vector2(129, -963)
+
+[node name="object" parent="y-sorting" index="4" unique_id=1840890083]
+y_sort_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="2" unique_id=2138566189]
+
+[node name="HealthBar" parent="CanvasLayer" index="0" unique_id=1374439408 instance=ExtResource("5_4tbep")]
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 255.0
+offset_bottom = 18.0
+
+[node name="ManaBar" parent="CanvasLayer" index="1" unique_id=594386556 instance=ExtResource("7_n6owe")]
+offset_left = 13.0
+offset_top = 23.0
+offset_right = 253.0
+offset_bottom = 27.0

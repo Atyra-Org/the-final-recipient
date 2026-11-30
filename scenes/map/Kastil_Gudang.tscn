@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c0ph0dw686tlm"]
+
+[ext_resource type="PackedScene" uid="uid://i7agvlmt4jlp" path="res://resources/tiled_maps/castle_storage.tmx" id="1_ddaan"]
+
+[node name="castle_storage" unique_id=581008138 instance=ExtResource("1_ddaan")]

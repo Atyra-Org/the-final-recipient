@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://eaniwm85argn"]
+
+[ext_resource type="PackedScene" uid="uid://dkd2u545xco2u" path="res://resources/tiled_maps/kamarmbud.tmx" id="1_ru337"]
+
+[node name="kamarmbud" unique_id=429006035 instance=ExtResource("1_ru337")]

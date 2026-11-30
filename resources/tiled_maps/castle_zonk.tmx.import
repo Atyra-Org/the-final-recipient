@@ -2,13 +2,13 @@
 
 importer="YATI"
 type="PackedScene"
-uid="uid://dj3b04ivlcb3h"
-path="res://.godot/imported/kamar.tmx-75326de854dcc23784604ae9add39966.tscn"
+uid="uid://n4d31g5alwjt"
+path="res://.godot/imported/castle_zonk.tmx-3a50ecd0c47d31f8e3098f6f89e17e8d.tscn"
 
 [deps]
 
-source_file="res://resources/tiled_maps/kamar.tmx"
-dest_files=["res://.godot/imported/kamar.tmx-75326de854dcc23784604ae9add39966.tscn"]
+source_file="res://resources/tiled_maps/castle_zonk.tmx"
+dest_files=["res://.godot/imported/castle_zonk.tmx-3a50ecd0c47d31f8e3098f6f89e17e8d.tscn"]
 
 [params]
 
