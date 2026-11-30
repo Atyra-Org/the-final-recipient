@@ -1,0 +1,58 @@
+name: Godot CI Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  validate-godot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Godot 4.7
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7
+          use-mono: false
+
+      - name: Import resources
+        run: godot --headless --path . --import --quit
+
+      - name: Validate project startup and autoloads
+        shell: bash
+        run: |
+          set -o pipefail
+          log_file="$(mktemp)"
+          godot --headless --path . --quit 2>&1 | tee "$log_file"
+          if grep -E 'Failed to instantiate an autoload|Resource file not found' "$log_file"; then
+            echo "Fatal Godot project startup/resource error detected." >&2
+            exit 1
+          fi
+
+      - name: Check GDScript syntax and static types
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            godot --headless --path . --check-only --script "res://${file#./}"
+          done < <(find scripts -type f -name '*.gd' -print0)
+
+      - name: Run headless tests
+        shell: bash
+        run: |
+          shopt -s nullglob
+          tests=(tests/test_*.gd)
+          if (( ${#tests[@]} == 0 )); then
+            echo "No headless tests found in tests/."
+            exit 1
+          fi
+          for file in "${tests[@]}"; do
+            echo "Running $file"
+            godot --headless --path . --script "res://${file}"
+          done
