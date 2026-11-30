@@ -49,6 +49,9 @@ func _run() -> void:
 	_check("kill stop activates", is_equal_approx(Engine.time_scale, float(manager.get("hit_stop_time_scale"))))
 	await create_timer(0.08, true, false, true).timeout
 	_check("kill stop restores scale", is_equal_approx(Engine.time_scale, 1.0))
+	Engine.time_scale = 0.5
+	scene_changed.emit()
+	_check("scene change resets time scale", is_equal_approx(Engine.time_scale, 1.0))
 	_finish()
 
 func _has_property(object: Object, property_name: String) -> bool:

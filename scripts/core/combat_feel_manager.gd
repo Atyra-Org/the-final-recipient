@@ -24,7 +24,7 @@ func _exit_tree() -> void:
 	Engine.time_scale = 1.0
 	_stop_generation += 1
 
-func _on_scene_changed(_scene: Node) -> void:
+func _on_scene_changed() -> void:
 	Engine.time_scale = 1.0
 	_stop_generation += 1
 
