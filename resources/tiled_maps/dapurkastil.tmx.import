@@ -2,13 +2,13 @@
 
 importer="YATI"
 type="PackedScene"
-uid="uid://cumpr011iravx"
-path="res://.godot/imported/benteng_map1.tmx-4f5f5fadb31858dd83eae0d8e57d0d5d.tscn"
+uid="uid://dpcxc2cpat2gd"
+path="res://.godot/imported/dapurkastil.tmx-1335b5dc8f59c6f957078a4c3a3ee7ba.tscn"
 
 [deps]
 
-source_file="res://resources/tiled_maps/benteng_map1.tmx"
-dest_files=["res://.godot/imported/benteng_map1.tmx-4f5f5fadb31858dd83eae0d8e57d0d5d.tscn"]
+source_file="res://resources/tiled_maps/dapurkastil.tmx"
+dest_files=["res://.godot/imported/dapurkastil.tmx-1335b5dc8f59c6f957078a4c3a3ee7ba.tscn"]
 
 [params]
 

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://do3yrlp2xvyc3"]
+
+[ext_resource type="PackedScene" uid="uid://dpcxc2cpat2gd" path="res://resources/tiled_maps/dapurkastil.tmx" id="1_kkhvm"]
+
+[node name="dapurkastil" unique_id=1787973903 instance=ExtResource("1_kkhvm")]

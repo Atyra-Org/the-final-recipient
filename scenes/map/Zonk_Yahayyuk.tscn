@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://btv1a710gq20p"]
+
+[ext_resource type="PackedScene" uid="uid://n4d31g5alwjt" path="res://resources/tiled_maps/castle_zonk.tmx" id="1_j07b0"]
+
+[node name="castle_zonk" unique_id=1438494636 instance=ExtResource("1_j07b0")]

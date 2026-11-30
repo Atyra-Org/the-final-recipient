@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://lpcdjg80k85g"]
+
+[ext_resource type="PackedScene" uid="uid://c031l370etljg" path="res://resources/tiled_maps/Knigth_Cafetaria.tmx" id="1_453a5"]
+
+[node name="Knigth_Cafetaria" unique_id=885872231 instance=ExtResource("1_453a5")]

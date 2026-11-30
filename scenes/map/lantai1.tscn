@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://1s5y2bsr14f1"]
+
+[ext_resource type="PackedScene" uid="uid://cbckgl44x538y" path="res://resources/tiled_maps/Benteng_Lantai1.tmx" id="1_o76y3"]
+
+[node name="Benteng_Lantai1" unique_id=1031432843 instance=ExtResource("1_o76y3")]

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://d0litiwo25bug"]
+
+[ext_resource type="PackedScene" uid="uid://b776m0hnati1r" path="res://resources/tiled_maps/Dapur1.tmx" id="1_3rotx"]
+
+[node name="Dapur1" unique_id=748114660 instance=ExtResource("1_3rotx")]
