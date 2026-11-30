@@ -19,11 +19,12 @@ func _set_health(new_health: int) -> void:
 		damage_bar.value = health
 
 
-func init_health(starting_health: int) -> void:
-	max_value = starting_health
-	damage_bar.max_value = starting_health
-
-	health = starting_health
-	damage_bar.value = starting_health
-
+func init_health(current_health: int, maximum_health: int) -> void:
+	max_value = maximum_health
+	damage_bar.max_value = maximum_health
+	health = current_health
+	damage_bar.value = health
 	timer.stop()
+
+func _on_timer_timeout() -> void:
+	damage_bar.value = health
